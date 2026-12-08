@@ -6,7 +6,7 @@
 [![Orchestration](https://img.shields.io/badge/Orchestrator-LangGraph-orange?style=for-the-badge)](backend/app/agents/supervisor.py)
 [![Accuracy](https://img.shields.io/badge/Diagnosis%20Holdout-53%2F53%20(100%25)-purple?style=for-the-badge)](evaluation/results)
 
-> **Building a Multi-Agent AI System (CA3)**  
+> **Autonomous Multi-Agent AI System**  
 > **Team AHD:** Ali Naif Mohsen Ali Al-Tam (Team Lead) · Ahmed Mohammed · Abdulelah Faisal Alolofi  
 > **Live Web System:** [https://hvac-ahd.onrender.com](https://hvac-ahd.onrender.com)  
 > **API Base & Docs:** [https://hvac-ahd.onrender.com/api/health](https://hvac-ahd.onrender.com/api/health)
@@ -120,7 +120,7 @@ The architecture is divided into two distinct operational layers:
 
 ## 🔬 Agentic vs. Fixed Workflow: Why This System is Truly Agentic
 
-Under academic and industrial standards (such as CA3 criteria), a system is only **agentic** if agents adapt dynamically rather than executing a fixed script.
+Under modern multi-agent system standards, a system is only **agentic** if agents adapt dynamically rather than executing a fixed script.
 
 1. **Inter-Agent Critique Loops:**  
    The Energy Agent doesn't blindly accept diagnoses. If the Diagnosis Agent diagnoses a `refrigerant_leak` but the physical power collapsed (`z <= -3`), the Energy Agent rejects the diagnosis, citing thermodynamic rules (a leak causes compressor overwork; a drop indicates compressor electrical failure), forcing the Supervisor to request a revision.
@@ -286,17 +286,3 @@ pytest backend/tests -q
 * **Diagnosis Accuracy:** **53 / 53 (100%)** correct diagnoses on unseen holdout faults (`evaluate_diagnosis.py`).
 * **Detection Rate:** **50 / 50 (100%)** of true faults detected within a median time of 8 minutes.
 * **Energy Estimate Precision:** Computed deterministically via Python formulas; LLM hallucinations strictly prevented by Pydantic model copy guards.
-
----
-
-## 👥 Contributors & Work Distribution
-
-* **Ali Naif Mohsen Ali Al-Tam (`alialtam`):** Physical HVAC Simulator, MQTT Ingestion Pipeline, Monitoring Agent, Isolation Forest Detector, Cloud Deployment (Render & Azure), React Dashboard.
-* **Ahmed Mohammed (`ahmed27dev`):** LangGraph Supervisor Orchestrator, LLM Integration Layer, Diagnosis Agent, BM25 Knowledge Retrieval, Execution Trace Capture.
-* **Abdulelah Faisal Alolofi (`Cipher-Sheild`):** Energy Optimization Agent (Formulas, Tariff Costing, `critique_diagnosis` loop), Maintenance Agent (Priority rules, Downtime calculations, Confidence thresholding, Ticket drafting), Asynchronous API Runtime & Background Queue (`app/api/`), Diagnosis Benchmarking Evaluation (`evaluate_diagnosis.py`).
-
----
-
-## 📜 Academic Integrity & License
-
-This project was built for **CA3: Building a Multi-Agent AI System**. All agent behaviors, coordination patterns, code, and execution traces are genuine implementations backed by automated tests and git-versioned development history.
